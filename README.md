@@ -62,40 +62,100 @@ Aplikasi ini dirancang dengan memenuhi 4 Pilar Utama Pemrograman Berorientasi Ob
 +---------------------------------------------------------------------------------------------------+
 
 ```
-<img width="975" height="596" alt="image" src="https://github.com/user-attachments/assets/ec22c560-a05f-48fd-8f80-5791a3825e2c" />
+<img width="1932" height="1142" alt="LAB TRACK V3 REVISI drawio" src="https://github.com/user-attachments/assets/4ae4bba5-0a6c-4651-b28c-831d32b495ed" />
 
 ## ✨ Fitur Utama Sistem
 
-- 👥 **Multi-Actor Access:** Hak akses terpisah untuk **Mahasiswa**, **Dosen**, **Admin Lab**, dan **System Automation**.
-- 📋 **Katalog Alat Real-Time:** Menampilkan data inventaris, ketersediaan stok, serta detail spesifikasi alat.
-- 🔄 **Manajemen Peminjaman & Pengembalian:** Pencatatan transaksi peminjaman lengkap dengan tanggal jatuh tempo dan verifikasi kondisi fisik barang saat dikembalikan (Baik / Rusak Ringan / Rusak Berat / Hilang).
-- 💰 **Kalkulasi Denda Otomatis:** Perhitungan denda otomatis berbasis keterlambatan waktu maupun denda persentase kerusakan fisik.
-- 📊 **Rekapitulasi Laporan:** Fitur pembuatan rekap laporan bulanan untuk Admin Lab.
+- **Dashboard Berbasis Peran (Role-Based Access Control)**:
+  - 🎓 **Mahasiswa**: Peminjaman praktikum (Maksimal 3 item/transaksi, durasi pinjam maksimal 7 hari).
+  - 👨‍🏫 **Dosen**: Peminjaman prioritas riset (Dapat meminjam lebih dari 3 item, durasi pinjam maksimal 30 hari).
+  - 🛠️ **Admin Lab / Laboran**: Manajemen master inventaris, verifikasi pengajuan (*Approve/Reject*), pemrosesan pengembalian, dan pencetakan rekapitulasi laporan bulanan.
+- **Katalog Alat Real-Time:** Menampilkan data inventaris, ketersediaan stok, serta detail spesifikasi alat.
+- **Manajemen Peminjaman & Pengembalian:** Pencatatan transaksi peminjaman lengkap dengan tanggal jatuh tempo dan verifikasi kondisi fisik barang saat dikembalikan (Baik / Rusak Ringan / Rusak Berat / Hilang).
+- **Kalkulasi Denda Otomatis:** Perhitungan denda otomatis berbasis keterlambatan waktu maupun denda persentase kerusakan fisik.
+- **Rekapitulasi Laporan:** Fitur pembuatan rekap laporan bulanan untuk Admin Lab.
+
+---
+
+## 🚀 Panduan Penggunaan Aplikasi
+
+### 1. Memulai Aplikasi & Login
+1. Jalankan aplikasi melalui kelas `App.java` dan `LabTrackGUI.java` pada package `id.ac.untidar.labtrack.ui`.
+2. Pada layar utama **Login**, dapat:
+   - Memasukkan **Email Kampus** dan **Password** terdaftar.
+   - Menggunakan tombol **Uji Coba Cepat** (`Akun Mhs`, `Akun Dosen`, `Akun Admin`) untuk masuk instan.
+   - Mengklik **Daftar Akun Baru (Registrasi)** untuk mendaftarkan akun baru sesuai perannya.
+
+---
+
+### 2. Panduan Pengguna: Mahasiswa
+1. **Melihat Katalog Alat**: Masuk ke **Tab 1 (Katalog Alat Laboratorium)** untuk mengecek kode, lokasi rak, dan stok barang yang tersedia.
+2. **Mengajukan Peminjaman**:
+   - Pindah ke **Tab 2 (Ajukan & Riwayat Peminjaman Saya)**.
+   - Pilih barang dari *dropdown*, tentukan jumlah (maks. 3 item), dan isi durasi (maks. 7 hari).
+   - Klik **Ajukan Peminjaman**. Status transaksi awal adalah **`DIAJUKAN`** (Pending).
+3. **Membatalkan Pengajuan**: Pilih transaksi yang masih berstatus **`DIAJUKAN`** di tabel riwayat, lalu klik **Batalkan Pengajuan Terpilih**.
+
+---
+
+### 3. Panduan Pengguna: Dosen
+1. **Mengajukan Peminjaman Prioritas Riset**:
+   - Masuk ke **Tab 2 (Ajukan & Riwayat Peminjaman Saya)**.
+   - Dosen dapat memilih alat laboratorium dengan kuota **lebih dari 3 item** dan durasi pinjam **hingga 30 hari**.
+2. **Monitoring Status**: Pantau status verifikasi dari Admin Lab langsung melalui tabel riwayat transaksi peminjaman.
+
+---
+
+### 4. Panduan Pengguna: Admin Lab / Laboran
+1. **Kelola Inventaris Barang (Tab 1)**:
+   - Isi form data barang (Kode, Nama, Kategori, Stok, Lokasi, Harga Estimasi).
+   - Klik **Simpan Barang** untuk menambah barang baru ke katalog laboratorium.
+2. **Verifikasi Pengajuan (Tab 2)**:
+   - Pilih transaksi pengguna di tabel verifikasi.
+   - Klik **Setujui Peminjaman (Approve)** untuk menyetujui (stok fisik barang akan otomatis dipotong).
+   - Klik **Tolak Peminjaman (Reject)** untuk menolak pengajuan.
+3. **Memproses Pengembalian Alat & Kalkulasi Denda (Tab 2)**:
+   - Pilih transaksi peminjaman berstatus **`DISETUJUI`**.
+   - Masukkan durasi **Keterlambatan (hari)** dan pilih **Kondisi Alat** (`BAIK`, `RUSAK_RINGAN`, `RUSAK_BERAT`, atau `HILANG`).
+   - Klik **Proses Pengembalian & Hitung Denda**.
+   - Pop-up ringkasan denda akan muncul dan stok alat fisik yang berkondisi baik akan dikembalikan ke katalog.
+4. **Mencetak Laporan Bulanan (Tab 3)**:
+   - Klik **Generate Rekap Laporan Bulanan** untuk mencetak rekapitulasi total transaksi, akumulasi pendapatan denda, serta tanggal cetak laporan.
+
+---
+
+### 🛠️ Prasyarat & Cara Menjalankan
+
+#### Prasyarat System
+- **Java Development Kit (JDK)** 17 atau lebih baru.
+- **IDE**: Apache NetBeans (REKOMENDASI), IntelliJ IDEA, VS Code, atau Git Bash/Terminal.
 
 ---
 
 ## 📂 Struktur Repositori
 
 ```text
+Struktur package Java untuk proyek LAB-TRACK (id.ac.untidar.labtrack):
 labtrack/
-└─ src/main/java/id/ac/untidar/labtrack/
-   ├─ model/
-   │    Pengguna, Mahasiswa, Dosen, AdminLab,
-   │    BarangLab, BarangElektronik, BarangKonsumabel,
-   │    TransaksiPeminjaman, ItemPeminjaman, PengembalianLab
-   ├─ strategy/
-   │    HitungDenda, DendaTerlambat, DendaKerusakan
-   ├─ notification/
-   │    Notifikasi, NotifikasiKonsol, NotifikasiEmail
-   ├─ repository/
-   │    BarangRepository, MemoryBarangRepository,
-   │    TransaksiRepository, MemoryTransaksiRepository,
-   │    PenggunaRepository, MemoryPenggunaRepository
-   ├─ service/
-   │    PeminjamanService, PengembalianService,
-   │    InventarisService, LaporanService
-   ├─ ui/
-   │    MainMenuView, PeminjamanView, InventarisView, LaporanView,
-   │    PeminjamanController, InventarisController
-   └─ App.java        // merakit semua objek
+└── src/main/java/id/ac/untidar/labtrack/
+    ├── model/
+    │   Pengguna, Mahasiswa, Dosen, AdminLab,
+    │   AksiPeminjam, AksiAdmin,
+    │   BarangLab, BarangElektronik, BarangKonsumabel, KatalogInventaris,
+    │   TransaksiPeminjaman, ItemPeminjaman, PengembalianLab,
+    │   LaporanPeminjaman
+    ├── strategy/
+    │   HitungDenda, DendaTerlambat, DendaKerusakan
+    ├── notification/	
+    │   Notifikasi, NotifikasiKonsol, NotifikasiEmail
+    ├── repository/
+    │   BarangRepository, TransaksiRepository,
+    │   └── memory/
+    │       MemoryBarangRepository, MemoryTransaksiRepository
+    ├── service/
+    │   PeminjamanService, PengembalianService,
+    │   InventarisService, LaporanService
+    ├── ui/
+    │   App.java, LabTrackGUI.java       // merakit semua objek (CLI & GUI)
+    └── Labtrack.java
 
